@@ -32,6 +32,7 @@ classifiers = [
 ]
 dependencies = [
     "numpy>=1.26",
+    "scipy>=1.11",
 ]
 
 [project.urls]
@@ -68,3 +69,7 @@ warn_unused_configs = true
 disallow_untyped_defs = true
 check_untyped_defs = true
 files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*"]
+ignore_missing_imports = true

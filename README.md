@@ -35,6 +35,10 @@ pip install -e .
 from gpr_wave_kit import (
     HorizontalLayer,
     PointScatterer,
+    bandpass_filter,
+    dewow,
+    fk_spectrum,
+    sec_gain,
     simulate_synthetic_bscan,
 )
 
@@ -51,7 +55,10 @@ bscan = simulate_synthetic_bscan(
     seed=42,
 )
 
-print(bscan.shape, bscan.time_s[-1], bscan.position_m[-1])
+clean = bandpass_filter(dewow(bscan, window_samples=61), low_hz=50e6, high_hz=450e6)
+gained = sec_gain(clean, alpha_db_m=0.5, velocity=0.168e9)
+fk = fk_spectrum(gained)
+print(gained.shape, fk.freqs_hz[-1], fk.amplitude.shape)
 ```
 
 ## Development Roadmap
@@ -59,7 +66,7 @@ print(bscan.shape, bscan.time_s[-1], bscan.position_m[-1])
 This repository is developed incrementally in verified milestones (see [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md)):
 
 - [x] **Rung F0**: Validated `BScan` container, analytical Ricker wavelet & 2D synthetic diffraction/reflection B-scan generator, `pytest` suite, and CI workflow.
-- [ ] **Rung F1**: Classical GPR preprocessing (`dewow`, `time_zero_shift`, bandpass filtering, SEC/AGC gain, F-K spectrum).
+- [x] **Rung F1**: Classical GPR preprocessing (`dewow`, `time_zero_shift`, zero-phase `bandpass_filter`, `sec_gain`, `agc_gain`, and 2D `fk_spectrum`).
 - [ ] **Rung F2**: `gprMax` `.out` (HDF5) reader and publication-ready physical-axis visualization helpers.
 - [ ] **Rung F3**: Classical 2D wave-based migration baselines (Kirchhoff & F-K Stolt migration) with synthetic focusing benchmarks.
 
