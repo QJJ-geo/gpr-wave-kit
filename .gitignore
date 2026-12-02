@@ -1,0 +1,44 @@
+# Python & uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+uv.lock
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets & environment
+.env
+.env.*
+*.pem
+*.key
+
+# Guard against accidental raw geophysical / model binary commits
+*.out
+*.h5
+*.hdf5
+*.sgy
+*.segy
+*.su
+*.dzt
+*.rd3
+*.rd7
+*.mat
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
